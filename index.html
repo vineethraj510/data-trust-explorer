@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Trust Explorer | Independent Engineering Demo</title>
+<style>
+:root{--navy:#14243a;--blue:#315f91;--teal:#138a82;--ink:#172536;--muted:#64748b;--line:#e5eaf0;--bg:#f5f7fa;--white:#fff;--amber:#a86512;--red:#b33b42;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink)}
+header{background:linear-gradient(115deg,#122239,#244f72);color:#fff;padding:28px max(22px,calc((100vw - 1180px)/2)) 24px}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:10px;color:#b7d2e8;font-weight:700}
+h1{font-size:29px;line-height:1.15;margin:8px 0;font-weight:750;letter-spacing:-.03em}
+header p{max-width:780px;color:#d5e2ed;margin:8px 0 0}
+.wrap{max-width:1180px;margin:22px auto;padding:0 20px 50px}
+.notice{background:#eef5fb;border:1px solid #d5e5f2;padding:11px 14px;border-radius:10px;color:#38546c;font-size:12px;margin-bottom:18px}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 17px}
+.nav button,.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;font-weight:650;color:#425268;cursor:pointer}
+.nav button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+button:hover{filter:brightness(.97)}button:focus-visible,select:focus-visible{outline:3px solid #9dc8eb;outline-offset:2px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 2px 8px #1a2b3d08}
+.metric-label{font-size:12px;color:var(--muted);font-weight:600}.metric{font-size:29px;font-weight:760;letter-spacing:-.04em;margin:4px 0}.metric-note{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.3fr .9fr;gap:14px}
+h2{font-size:17px;margin:0 0 5px;letter-spacing:-.02em}h3{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 14px}
+.barrow{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;margin:13px 0;font-size:12px}
+.bar{height:9px;background:#edf1f5;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#2b658e,#25a39a);border-radius:99px}
+.issue{border:1px solid var(--line);border-radius:10px;padding:12px;margin:9px 0;display:flex;gap:11px;align-items:flex-start}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none}.issue strong{display:block;font-size:13px}.issue small{color:var(--muted)}
+.tag{font-size:10px;border-radius:99px;padding:3px 7px;background:#fff1d9;color:#87540e;font-weight:700;white-space:nowrap}
+.tag.red{background:#fdebec;color:#a42d36}.tag.green{background:#e5f5ec;color:#17663f}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:180px}
+table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#617186;background:#f7f9fb;font-size:11px}td,th{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;background:#edf4f9;color:#315777;border-radius:99px;padding:3px 8px;font-size:10px;font-weight:700}
+.action{background:#f3f8f7;border-left:3px solid var(--teal);padding:12px 14px;border-radius:0 9px 9px 0;margin:10px 0}
+.action b{display:block;margin-bottom:3px}
+.hidden{display:none!important}.footer{color:#748195;font-size:11px;text-align:center;padding:24px 8px}
+.sectionhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.kpi{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px}
+.kpi span{font-size:11px;border:1px solid var(--line);padding:5px 9px;border-radius:7px;color:#536477}
+@media(max-width:780px){.metrics{grid-template-columns:repeat(2,1fr)}.layout,.split{grid-template-columns:1fr}.barrow{grid-template-columns:105px 1fr 28px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">Independent engineering proof of concept · 2026</div>
+ <h1>Data Trust Explorer</h1>
+ <p>Exploring how fundraising data can become more reliable, explainable and ready to support analytics and AI — from donor identity checks to donation/payment reconciliation.</p>
+</header>
+<main class="wrap">
+ <div class="notice"><b>Scope & integrity:</b> This is an independent concept inspired by publicly described fundraising workflows. All organizations, people, transactions and figures are synthetic. It is not affiliated with or endorsed by Kindsight, and it does not describe Kindsight's internal systems.</div>
+ <div class="nav" role="tablist">
+  <button class="active" data-tab="overview">Overview</button><button data-tab="identity">Donor identity</button><button data-tab="payments">Payment integrity</button><button data-tab="tenants">Tenant controls</button><button data-tab="insights">Engineering recommendations</button>
+ </div>
+ <section id="overview">
+  <div class="metrics">
+   <div class="card"><div class="metric-label">Synthetic donor records</div><div class="metric">1,250</div><div class="metric-note">Across 3 fictional organizations</div></div>
+   <div class="card"><div class="metric-label">Potential duplicate pairs</div><div class="metric">18</div><div class="metric-note">Candidate matches; human review</div></div>
+   <div class="card"><div class="metric-label">Payment exceptions</div><div class="metric">12</div><div class="metric-note">Illustrative reconciliation findings</div></div>
+   <div class="card"><div class="metric-label">Quality rules evaluated</div><div class="metric">9</div><div class="metric-note">Deterministic checks in this concept</div></div>
+  </div>
+  <div class="layout">
+   <div class="panel"><h2>Where data trust is tested</h2><p class="sub">Illustrative distribution of review candidates in this demo dataset.</p>
+    <div class="barrow"><span>Identity matching</span><div class="bar"><div class="fill" style="width:78%"></div></div><b>18</b></div>
+    <div class="barrow"><span>Payment matching</span><div class="bar"><div class="fill" style="width:52%"></div></div><b>12</b></div>
+    <div class="barrow"><span>Missing attributes</span><div class="bar"><div class="fill" style="width:39%"></div></div><b>9</b></div>
+    <div class="barrow"><span>Tenant relationship</span><div class="bar"><div class="fill" style="width:13%"></div></div><b>3</b></div>
+    <div class="action"><b>Engineering question</b>How do we preserve trustworthy constituent and transaction records as information arrives from multiple customer systems?</div>
+   </div>
+   <div class="panel"><h2>Prototype data flow</h2><p class="sub">A conceptual processing path, not a representation of Kindsight's architecture.</p>
+    <div class="issue"><span class="pill">01 · INGEST</span><div><strong>CRM & payment sources</strong><small>Batch extracts or change events</small></div></div>
+    <div class="issue"><span class="pill">02 · VALIDATE</span><div><strong>Schema and quality checks</strong><small>Required fields, types, source metadata</small></div></div>
+    <div class="issue"><span class="pill">03 · RESOLVE</span><div><strong>Identity & transaction matching</strong><small>Candidate detection; no silent destructive merge</small></div></div>
+    <div class="issue"><span class="pill">04 · SERVE</span><div><strong>Trusted analytics / AI layer</strong><small>Tenant-aware, traceable, human-reviewable</small></div></div>
+   </div>
+  </div>
+ </section>
+ <section id="identity" class="hidden">
+  <div class="sectionhead"><div><h2>Donor identity review</h2><p class="sub">A shared email within the same organization is a candidate signal — not proof that two people are identical.</p></div><select id="orgFilter"><option value="all">All organizations</option><option>Northlake University</option><option>Harbour Health Foundation</option><option>Community Futures Fund</option></select></div>
+  <div class="panel"><table><thead><tr><th>Candidate pair</th><th>Organization</th><th>Matching signal</th><th>Suggested handling</th></tr></thead><tbody id="dupeRows"></tbody></table></div>
+  <div class="action"><b>Recommended engineering pattern</b>Normalize matching attributes, calculate explainable match signals, retain source IDs and route uncertain matches to a human review queue. Never auto-merge solely on email.</div>
+ </section>
+ <section id="payments" class="hidden">
+  <h2>Donation / payment reconciliation</h2><p class="sub">Illustrative exception queue comparing donation records to provider-like payment events.</p>
+  <div class="kpi"><span>Matched reference + amount</span><span>Missing payment</span><span>Amount mismatch</span><span>Orphan payment</span></div>
+  <div class="panel"><table><thead><tr><th>Donation</th><th>Payment event</th><th>Donation amount</th><th>Payment amount</th><th>Exception</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+  <div class="action"><b>Recommended engineering pattern</b>Use provider event IDs and idempotency keys, preserve immutable raw events, model refunds/chargebacks separately, and reconcile with explicit currency and settlement rules.</div>
+ </section>
+ <section id="tenants" class="hidden">
+  <h2>Tenant isolation by design</h2><p class="sub">Multi-tenant analytics require more than adding an organization column to a table.</p>
+  <div class="split">
+   <div class="panel"><h3>Controls to validate</h3>
+    <div class="issue"><span class="dot" style="background:#15936f"></span><div><strong>Tenant key propagated</strong><small>Carry organization context through ingestion, transformations and serving.</small></div></div>
+    <div class="issue"><span class="dot" style="background:#15936f"></span><div><strong>Relationship consistency</strong><small>Donor, donation and payment relationships must resolve within the expected tenant.</small></div></div>
+    <div class="issue"><span class="dot" style="background:#d08b26"></span><div><strong>Authorization enforced separately</strong><small>Application and warehouse access policies must prevent cross-tenant reads.</small></div></div>
+    <div class="issue"><span class="dot" style="background:#d08b26"></span><div><strong>Negative access tests</strong><small>Explicitly test that Tenant A cannot query Tenant B's records.</small></div></div>
+   </div>
+   <div class="panel"><h3>Example isolation test</h3><p class="sub">Expected behavior in a production design.</p>
+    <pre style="white-space:pre-wrap;background:#f5f7fa;padding:13px;border-radius:8px;font-size:12px">Given:
+  authenticated_tenant = "ORG_A"
+
+When:
+  query donor records
+
+Then:
+  every returned row must satisfy
+  organization_id = "ORG_A"
+
+And:
+  attempts to access ORG_B
+  are denied and audited</pre>
+    <span class="tag">Design example — not a security certification</span>
+   </div>
+  </div>
+ </section>
+ <section id="insights" class="hidden">
+  <h2>Engineering recommendations</h2><p class="sub">Potential design considerations inferred from public product workflows and common data-platform patterns — not claims about Kindsight's internal problems.</p>
+  <div class="panel">
+   <div class="issue"><span class="tag red">High importance</span><div><strong>1. Treat payment events as an auditable event stream</strong><small>Preserve raw provider events, use idempotent processing, and model retries, refunds and chargebacks explicitly.</small><p><b>Measure:</b> unmatched-event rate, duplicate-event rate, reconciliation age.</p></div></div>
+   <div class="issue"><span class="tag">Data quality</span><div><strong>2. Make identity resolution explainable</strong><small>Store match features and confidence bands; separate candidate generation from approved merges.</small><p><b>Measure:</b> candidate review precision, merge reversal rate, unresolved duplicate backlog.</p></div></div>
+   <div class="issue"><span class="tag">Scalability</span><div><strong>3. Design incremental ingestion for replay</strong><small>Use source watermarks or CDC offsets, idempotent writes, schema evolution controls and dead-letter handling.</small><p><b>Measure:</b> data freshness, replay success, late-arriving record rate.</p></div></div>
+   <div class="issue"><span class="tag">Governance</span><div><strong>4. Make tenant boundaries testable</strong><small>Propagate tenant context, enforce access at serving boundaries and add automated cross-tenant negative tests.</small><p><b>Measure:</b> access-policy test coverage, unauthorized-query alerts.</p></div></div>
+   <div class="issue"><span class="tag green">AI readiness</span><div><strong>5. Ground AI responses in trusted data</strong><small>Expose governed metrics with lineage and freshness metadata; require citations or source references and human approval for actions.</small><p><b>Measure:</b> answer traceability, stale-data incidents, human override rate.</p></div></div>
+  </div>
+  <div class="action"><b>How I would contribute as a Data Engineer</b>Build and test ingestion, incremental transformations, data-quality rules, reconciliation datasets and observable pipelines — then make trusted, tenant-aware data available to analytics and AI applications.</div>
+ </section>
+ <div class="footer">Independent concept by Vineeth · Synthetic data only · Human review before any remediation · No affiliation with Kindsight</div>
+</main>
+<script>
+const duplicates=[
+["D-1042 / D-1198","Northlake University","Normalized email match","Human review"],
+["D-2071 / D-2088","Harbour Health Foundation","Email + similar name","Human review"],
+["D-3012 / D-3044","Community Futures Fund","Normalized email match","Human review"],
+["D-1080 / D-1101","Northlake University","Phone + similar name","Manual verification"],
+["D-2144 / D-2190","Harbour Health Foundation","Email + postal match","Human review"],
+["D-3051 / D-3067","Community Futures Fund","Similar name only","Low-confidence review"]
+];
+const payments=[
+["DN-50018","PAY-81018","$250.00","$250.00","Matched"],
+["DN-50023","—","$1,000.00","—","Missing payment"],
+["DN-50031","PAY-81031","$425.00","$450.00","Amount mismatch"],
+["DN-50044","PAY-81044","$75.00","$75.00","Matched"],
+["DN-50052","PAY-81052","$900.00","$900.00","Duplicate event candidate"],
+["—","PAY-81099","—","$120.00","Orphan payment"]
+];
+function fillTable(id,rows){document.getElementById(id).innerHTML=rows.map(r=>"<tr>"+r.map((v,i)=>"<td>"+v+"</td>").join("")+"</tr>").join("")}
+fillTable("dupeRows",duplicates);fillTable("paymentRows",payments);
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(b.dataset.tab).classList.remove("hidden");
+}));
+document.getElementById("orgFilter").addEventListener("change",e=>{
+ const val=e.target.value;fillTable("dupeRows",duplicates.filter(r=>val==="all"||r[1]===val));
+});
+</script>
+</body></html>
