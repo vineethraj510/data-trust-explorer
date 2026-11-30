@@ -147,3 +147,20 @@ This is an independent learning and engineering exercise created using synthetic
 ## Author
 
 An independent learning project by Vineeth.
+
+
+## Key Findings
+
+The analysis identified several data quality and payment integrity exceptions:
+
+| Check | Finding |
+|---|---:|
+| Duplicate donor IDs | 0 |
+| Missing donor email addresses | 28 |
+| Potential duplicate donor email groups | 50 |
+| Orphan donation records | 0 |
+| Unmatched settled payment events | 300 |
+| Settled payment amount/currency mismatches | 122 |
+| Repeated processor transaction ID groups | 200 |
+
+
