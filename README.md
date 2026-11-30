@@ -143,9 +143,6 @@ Potential extensions include:
 
 This is an independent learning and engineering exercise created using synthetic data. It is not affiliated with Kindsight and does not represent its internal architecture, systems, customer data or known engineering challenges.
 
-## Important note
-
-The findings are generated from synthetic data and are intended to demonstrate analysis and engineering thinking. They are not findings about Kindsight or any real fundraising organisation.
 
 ## Author
 
